@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Navvvo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background-color: #0a0118; /* Fallback color */
+            background-image: url('https://images.unsplash.com/photo-1727049275149-9dc841b13c2f?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Outfit', sans-serif;
+            position: relative;
+        }
+        
+        /* --- DARK OVERLAY --- */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3); 
+            z-index: -1; 
+        }
+        /* -------------------------------- */
+
+        /* Start Button Style */
+        .start-button {
+            padding: 14px 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 9999px;
+            
+            /* Gradient Background */
+            background-image: linear-gradient(to right, #f472b6 0%, #c4b5fd 51%, #f472b6 100%);
+            background-size: 200% auto;
+            
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 25px rgba(244, 114, 182, 0.9);
+            
+            animation: pulse-button 2s infinite;
+        }
+
+        .start-button:hover {
+            background-position: right center;
+            box-shadow: 0 0 40px rgba(244, 114, 182, 1);
+            transform: scale(1.05);
+        }
+
+        .start-button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse-button {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.95; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Read Button Style (Transition Trigger) */
+        .read-button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            border-radius: 9999px;
+            background-image: linear-gradient(to right, #a855f7 0%, #ec4899 100%); /* Purple to Pink */
+            background-size: 200% auto;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.7);
+        }
+
+        .read-button:hover {
+            background-position: right center;
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.8);
+            transform: scale(1.03);
+        }
+        
+        /* Glassmorphism Card (Used for both main card and final question box) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4); 
+            border-radius: 24px;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* --- START SCREEN BACKGROUND CONTAINER --- */
+        .start-screen-bg {
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.3); 
+            border-radius: 20px;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .start-title {
+            font-family: 'Outfit', sans-serif; 
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #f7e0f8; 
+            text-shadow: 0 0 12px rgba(255, 220, 240, 0.6); 
+            line-height: 1.2;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --------------------------------------------- */
+
+        /* --- TRANSITION STYLES --- */
+        .card-transition {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+            animation: none; 
+        }
+
+        .card-transition.show {
+            opacity: 1;
+            transform: scale(1);
+            animation: float 6s ease-in-out infinite;
+        }
+        /* ------------------------------- */
+
+        /* Top Header Gradient */
+        .card-header {
+            background: linear-gradient(180deg, rgba(236, 72, 153, 0.5) 0%, rgba(168, 85, 247, 0.2) 100%); 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+
+        .flower-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Flower Glow Background */
+        .flower-glow-bg {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(252, 128, 203, 0.5) 0%, transparent 70%); 
+            filter: blur(25px); 
+            animation: pulse-light 4s infinite ease-in-out;
+        }
+
+        /* Flower Icon */
+        .flower-icon {
+            filter: drop-shadow(0 0 20px rgba(255, 200, 230, 0.9)); 
+            animation: pulse-glow 3s infinite ease-in-out, bounce-flower 5s infinite ease-in-out;
+        }
+
+        /* Typography */
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .font-mono-custom {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse-light {
+            0%, 100% { transform: scale(1); opacity: 0.6; } 
+            50% { transform: scale(1.15); opacity: 0.9; } 
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 200, 230, 0.8)) scale(1); } 
+            50% { filter: drop-shadow(0 0 35px rgba(255, 220, 240, 1)) scale(1.07); } 
+        }
+        
+        @keyframes bounce-flower {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .separator {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); 
+            height: 1px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        /* Text colors inside the card */
+        .text-gray-200 { 
+            color: rgba(255, 255, 255, 0.85); 
+        }
+        .text-pink-200 { 
+            color: #fbd3e5; 
+        }
+        .text-gray-400 { 
+            color: rgba(255, 255, 255, 0.6); 
+        }
+        
+        /* Custom Scrollbar for the message box */
+        .scrollable-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: #f472b6; 
+            border-radius: 10px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb:hover {
+            background: #c4b5fd; 
+        }
+        
+        /* Insta Icon SVG Style */
+        .insta-icon {
+            filter: drop-shadow(0 0 8px rgba(255, 200, 230, 0.5));
+            transition: transform 0.3s ease;
+        }
+        .insta-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-white relative p-6">
+
+    <!-- Background Stars Canvas --><canvas id="canvas"></canvas>
+
+    <!-- Start Screen (Initially Visible) -->
+    <div id="start-screen" class="z-10 flex flex-col items-center justify-center p-8 space-y-4 text-center">
+        <div class="start-screen-bg">
+            <h1 class="text-pink-300 mb-6 drop-shadow-lg animate-pulse start-title text-3xl sm:text-4xl lg:text-5xl">
+                For my bestfriend Navvvo
+            </h1>
+            <button id="startButton" class="start-button">
+                Opennnnnnnnnn
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Card Container -->
+    <div id="main-card" class="glass-card relative z-10 w-[90%] max-w-xl hidden card-transition">
+        
+        <!-- Header -->
+        <div class="card-header h-32 flex items-center justify-center relative">
+            <div class="flower-wrapper">
+                <div class="flower-glow-bg"></div>
+                <svg class="flower-icon w-14 h-14 text-pink-200" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C13.1 2 14 2.9 14 4V4.5C14 5.9 15.1 7 16.5 7H17C18.1 7 19 7.9 19 9C19 10.1 18.1 11 17 11H16.5C15.1 11 14 12.1 14 13.5V14C14 15.1 13.1 16 12 16C10.9 16 10 15.1 10 14V13.5C10 12.1 8.9 11 7.5 11H7C5.9 11 5 10.1 5 9C5 7.9 5.9 7 7 7H7.5C8.9 7 10 5.9 10 4.5V4C10 2.9 10.9 2 12 2ZM12 22C11.45 22 11 21.55 11 21V19C11 18.45 11.45 18 12 18C12.55 18 13 18.45 13 19V21C13 21.55 12.55 22 12 22Z"/>
+                    <circle cx="12" cy="11" r="2" fill="white" fill-opacity="0.4"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="px-8 py-8 text-center flex flex-col items-center">
+            
+            <h1 class="font-script text-5xl text-white tracking-wide mb-6">
+                For My Navvvo
+            </h1>
+
+            <!-- SCROLLABLE TEXT CONTAINER: max-h-60 for shorter card -->
+            <div class="scrollable-content space-y-5 text-sm md:text-[15px] leading-relaxed text-gray-200 font-light tracking-wide w-full max-h-60 overflow-y-auto p-4 rounded-xl bg-white/5 shadow-inner text-left">
+                <p>
+                    Hi Naveen, Kesi ho tum? Ik tum pyari ho or hamesha se mujhe lagti thi to wo batane ki zaroorat nhi my pretty girl.
+                    I just wanted to make something as pretty as you (impossible, I know I failed, but I tried!). Acha to kehna ye tha
+                    naveen you are the one who made my cs classes enjoyable and fun. I still miss those yaps jo hum karte they. Mere lounge
+                    mai camera laga hoa hai se aapka mera essay likhne mai madad karna. I'll always be grateful to Allah for bringing you into my life.
+                    Idk when I fell in love with you, but I know I did. The way you mannaged my confession led to me falling harder for you.
+                    Chati to block kar skti thi ya whatever but you didnt. Ik i am not perfect but still you gave me a chance and InshAllah
+                    I'll prove that it was your best decision. Me getting nervous around you was the cutest thing to happen to me.
+                    I always tried my best to control myself but yeah samne itni hot and pyari ladki ho to kaun control kr paata hai.
+                    Anyways, (ye essay likhna itna mushkil kaam kiun). I always hope ke humari dosti aisi hi bani rahe or humesha khush rahe.
+                    Baqi I want us to be sitting together once again on laptops and yapping to each other but not in Sir Zain ki class but hamara
+                    cute sa home. And yes sath mai pepsi bhi. Baqi sab Allah pe hai. (Idk kia bol rahe jarah pls smjh lena pheli baar kisi ke liye 
+                    likh raha addat nhi). Lekn in short ye kehna tha you are my greatest friend who never judged me the way I am and always supported me.
+                    And trust me I need your support in future as well. Baqi ye ke you are the most beautiful girl I have ever seen in my life, inside out.
+                    Just Keep smiling for rest of your life and marry me (hehehheheeheh). Baqi always be my jaanu and yes woh kehna ye tha
+                    What are we :)?
+                </p>
+            </div>
+            <!-- END SCROLLABLE TEXT CONTAINER -->
+
+            <!-- Special Message 1: I love you so much! -->
+             <div class="separator mt-6"></div>
+            <div class="py-3"> 
+                <p class="text-pink-200 font-medium tracking-wider text-sm flex items-center gap-1 justify-center">
+                    I love you so much! 
+                    <span class="animate-pulse text-lg">❤️</span>
+                </p>
+            </div>
+            
+            
+            <!-- NEW INTERACTION BUTTON -->
+            <button id="readButton" class="read-button mt-6">
+                Press it after reading
+            </button>
+            
+        </div>
+    </div>
+    
+    <!-- Final Question Screen (Initially Hidden) -->
+    <div id="final-question-screen" class="z-10 flex flex-col items-center justify-center p-8 space-y-8 text-center hidden card-transition">
+        <div class="start-screen-bg glass-card p-10 sm:p-12 lg:p-16 w-[90%] max-w-xl">
+            <h1 class="font-script text-pink-300 drop-shadow-lg text-4xl sm:text-5xl lg:text-6xl mb-8">
+                Will you be my girlfriend?
+            </h1>
+            
+            <p class="text-xl sm:text-2xl text-white font-medium mb-8">
+                Write your answer on Insta directly<br>
+                CLEAR LIKHNAA
+            </p>
+            <p class="mt-6 text-sm sm:text-base text-gray-400 font-mono-custom tracking-wider opacity-100">
+                (Take your time, no pressure. I love you either way.)
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        // Particle System (Stars/Fireflies)
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 1.8 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                // Twinkle effect variables
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.opacitySpeed = (Math.random() * 0.03) + 0.01;
+                this.opacityDir = 1;
+                
+                // Colors: White, Light Pink, Light Purple
+                const colors = ['255, 255, 255', '255, 210, 230', '230, 190, 240']; 
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Twinkle
+                this.opacity += this.opacitySpeed * this.opacityDir;
+                if (this.opacity > 1.0 || this.opacity < 0.3) {
+                    this.opacityDir *= -1;
+                }
+
+                // Wrap around screen
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                // Glow for larger particles
+                if (this.size > 1) {
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = `rgba(${this.color}, 1)`;
+                } else {
+                    ctx.shadowBlur = 0;
+                }
+                ctx.fill();
+                ctx.shadowBlur = 0; // Reset for performance
+            }
+        }
+
+        function initParticles() {
+            resize();
+            particles = [];
+            for (let i = 0; i < 90; i++) {
+                particles.push(new Particle());
+            }
+            animateParticles();
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height); 
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', resize);
+        initParticles();
+
+        // Card Display Logic
+        const startScreen = document.getElementById('start-screen');
+        const startButton = document.getElementById('startButton');
+        const mainCard = document.getElementById('main-card');
+        
+        // NEW ELEMENTS
+        const readButton = document.getElementById('readButton');
+        const finalQuestionScreen = document.getElementById('final-question-screen');
+
+        startButton.addEventListener('click', () => {
+            startScreen.classList.add('hidden');
+            mainCard.classList.remove('hidden');
+            setTimeout(() => {
+                mainCard.classList.add('show');
+            }, 10);
+        });
+
+        // NEW LOGIC for transitioning to the final question
+        readButton.addEventListener('click', () => {
+            // Hide main card
+            mainCard.classList.remove('show');
+            setTimeout(() => {
+                mainCard.classList.add('hidden');
+                
+                // Show final screen
+                finalQuestionScreen.classList.remove('hidden');
+                setTimeout(() => {
+                    finalQuestionScreen.classList.add('show');
+                }, 10);
+            }, 1500); // Match card-transition duration
+        });
+    </script>
+</body>
+</html>
